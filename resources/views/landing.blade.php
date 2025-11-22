@@ -19,5 +19,14 @@
        class="btn btn-primary btn-lg mt-4 animate__animated animate__pulse animate__infinite">
         View My Work
     </a>
+
+    @guest
+    <div class="mt-5">
+        <a href="/login" class="btn btn-outline-primary px-4 me-2">Login</a>
+        <a href="/register" class="btn btn-outline-success px-4">Register</a>
+    </div>
+    @endguest
+
 </div>
 @endsection
+s

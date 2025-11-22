@@ -5,18 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Portfolio</title>
 
-    <!-- Bootstrap -->
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet">
 
-    <!-- Animate.css -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 
-    <!-- Custom Dark Style -->
     <style>
         body {
             background-color: #121212;
@@ -25,9 +18,8 @@
             opacity: 0;
             transition: opacity 1s ease-in-out;
         }
-        body.loaded {
-            opacity: 1;
-        }
+        body.loaded { opacity: 1; }
+
         .navbar {
             background: #1e1e1e !important;
             padding: 15px 20px;
@@ -56,8 +48,6 @@
             padding: 20px;
             text-align: center;
         }
-
-        /* Typing animation */
         .typing {
             display: inline-block;
             border-right: 2px solid #fff;
@@ -65,25 +55,17 @@
             overflow: hidden;
             animation: typing 3s steps(30) forwards, blink .7s infinite;
         }
-        @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
-        }
-        @keyframes blink {
-            50% { border-color: transparent }
-        }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink { 50% { border-color: transparent } }
     </style>
 </head>
-
 <body>
 
-<!-- Navbar -->
+
 <nav class="navbar navbar-expand-lg navbar-dark animate__animated animate__fadeInDown">
     <div class="container">
         <a class="navbar-brand fw-bold" href="/">My Portfolio</a>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-            data-bs-target="#navbarNav">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -93,33 +75,43 @@
                 <li class="nav-item"><a class="nav-link" href="/work">Work</a></li>
                 <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+
+                @guest
+                    <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/register">Register</a></li>
+                @endguest
+
+                @auth
+                    <li class="nav-item">
+                        <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                            @csrf
+                            <button class="nav-link btn btn-link p-0" style="color: #bbb;">Logout</button>
+                        </form>
+                    </li>
+                @endauth
             </ul>
         </div>
     </div>
 </nav>
 
-<!-- Page Content -->
+
 <div class="container py-5">
     @yield('content')
 </div>
+
 
 <footer>
     © {{ date('Y') }} My Portfolio — Built with Laravel + Bootstrap
 </footer>
 
-<!-- Bootstrap JS -->
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<!-- ScrollReveal -->
 <script src="https://unpkg.com/scrollreveal"></script>
-
 <script>
-    // Smooth fade-in for whole page
     window.addEventListener("load", () => {
         document.body.classList.add("loaded");
     });
 
-    // ScrollReveal animations
     ScrollReveal().reveal('.reveal', {
         distance: '40px',
         origin: 'bottom',
@@ -142,6 +134,5 @@
         delay: 200
     });
 </script>
-
 </body>
 </html>
