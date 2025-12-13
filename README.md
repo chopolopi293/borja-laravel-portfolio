@@ -1,6 +1,6 @@
-👋 About Me
+<h1>WELCOME TO MY PORTFOLIO</h1>
 
-Hi! I’m Angelo, a third-year Computer Science student with a passion for technology, creativity, and continuous learning.
+I’m Angelo, a passionate gamer and dedicated bodybuilder who enjoys challenging myself both mentally and physically. I’m currently a third-year Computer Science student with experience in web and software development. I’m always eager to learn new technologies, improve my skills, and build meaningful projects.
 
 🎮 Interests & Hobbies
 
